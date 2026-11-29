@@ -1,0 +1,20 @@
+{
+  "name": "poojashree-portfolio",
+  "version": "1.0.0",
+  "description": "Modern, responsive personal portfolio website and academic document vault for Poojashree K A",
+  "main": "start-server.js",
+  "scripts": {
+    "start": "node start-server.js",
+    "dev": "node --watch start-server.js"
+  },
+  "keywords": [
+    "portfolio",
+    "quantum-computing",
+    "fastapi",
+    "python-backend",
+    "poojashree",
+    "alliance-university"
+  ],
+  "author": "Poojashree K A",
+  "license": "MIT"
+}

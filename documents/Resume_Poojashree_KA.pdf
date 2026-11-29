@@ -1,0 +1,104 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1992 >>
+stream
+BT
+/F2 20 Tf
+50 780 Td
+(POOJASHREE K A) Tj
+ET
+BT
+/F1 10 Tf
+50 758 Td
+(B.Tech in Quantum Specialization | Alliance University, Bangalore | Python & Backend AI/ML) Tj
+ET
+0.2 w
+0.7 0.7 0.7 RG
+50 745 m 545 745 l S
+0 0 0 RG
+BT
+/F2 13 Tf
+50 720 Td
+(PROFESSIONAL SUMMARY) Tj
+ET
+BT
+/F1 9.5 Tf
+50 702 Td
+14 TL
+(Passionate engineering student specializing in Quantum Computing, Python backend architecture,) '
+(and AI/ML systems. Experienced in building robust REST APIs with FastAPI and Pydantic, scaled) '
+(to 3,000 automated pytest test cases. Hands-on expertise in embedded electronics, tactile robotic skins,) '
+(and IoT systems. Active attendee of developer meetups including Red Hat Performance & Scale Group.) '
+ET
+BT
+/F2 13 Tf
+50 634 Td
+(TECHNICAL CORE COMPETENCIES) Tj
+ET
+BT
+/F1 9.5 Tf
+50 616 Td
+14 TL
+(- Backend: Python, FastAPI, Pydantic, pytest, RESTful APIs, Git & GitHub, VS Code) '
+(- AI & Mathematics: Neural Networks, Machine Learning, LLM Prompt Engineering, MATLAB,) '
+(  Linear Algebra, Multivariable Calculus, Thermodynamics Probability Modeling) '
+(- Hardware & Embedded: Arduino Uno, ESP32, Circuit Prototyping, Velostat Tactile Sensors) '
+ET
+BT
+/F2 13 Tf
+50 548 Td
+(FEATURED ENGINEERING PROJECTS) Tj
+ET
+BT
+/F1 9.5 Tf
+50 530 Td
+14 TL
+(- Modular FastAPI REST API: Architected a decoupled Python backend with schema validation and) '
+(  automated test suite with 3,000 unit/integration tests running under pytest.) '
+(- Artificial Skin & Tactile Robotics: Microcontroller-driven multi-node pressure sensitive surface) '
+(  fabricated with Platinum-Cure Silicone and Velostat piezoresistive sheets.) '
+(- Context-Aware Smart Dustbin: IoT behavioral waste disposal system with automated sensor telemetry.) '
+ET
+BT
+/F2 13 Tf
+50 448 Td
+(EDUCATION & CREDENTIALS) Tj
+ET
+BT
+/F1 9.5 Tf
+50 430 Td
+14 TL
+(- B.Tech \(Quantum Computing Specialization\) - Alliance University, Bangalore) '
+(- Core Coursework: Quantum Mechanics, Linear Algebra, Thermodynamics, Circuit Theory, Algorithms) '
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2440
+%%EOF

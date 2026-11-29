@@ -1,0 +1,87 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1266 >>
+stream
+BT
+/F2 20 Tf
+50 780 Td
+(FastAPI Modular Backend Architecture & Test Automation) Tj
+ET
+BT
+/F1 10 Tf
+50 758 Td
+(Technical Case Study & Scaled Pytest Benchmark \(3,000 Cases\) | Poojashree K A) Tj
+ET
+0.2 w
+0.7 0.7 0.7 RG
+50 745 m 545 745 l S
+0 0 0 RG
+BT
+/F2 13 Tf
+50 720 Td
+(EXECUTIVE OVERVIEW) Tj
+ET
+BT
+/F1 9.5 Tf
+50 702 Td
+14 TL
+(This report documents the architectural design, schema serialization benchmarks, and pytest) '
+(automation strategies implemented for an enterprise-ready modular FastAPI backend.) '
+(Key focus areas include Pydantic v2 validation pipelines and asynchronous request lifecycle handling.) '
+ET
+BT
+/F2 13 Tf
+50 648 Td
+(TEST SUITE SCALING \(3,000 AUTOMATED PYTEST CASES\)) Tj
+ET
+BT
+/F1 9.5 Tf
+50 630 Td
+14 TL
+(- Parametric fixtures with session-scoped database rollback layers.) '
+(- Parallel test worker orchestration achieving sub-45-second end-to-end execution.) '
+(- Comprehensive coverage spanning edge cases, malformed payloads, and authentication tokens.) '
+ET
+BT
+/F2 13 Tf
+50 576 Td
+(KEY ARCHITECTURAL HIGHLIGHTS) Tj
+ET
+BT
+/F1 9.5 Tf
+50 558 Td
+14 TL
+(- Decoupled domain service layer isolating persistence logic from API controllers.) '
+(- Zero runtime overhead dependency injection ensuring high throughput and maintainability.) '
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1714
+%%EOF

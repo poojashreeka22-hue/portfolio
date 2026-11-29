@@ -1,0 +1,87 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1231 >>
+stream
+BT
+/F2 20 Tf
+50 780 Td
+(Alliance University Academic Coursework & Quantum Research) Tj
+ET
+BT
+/F1 10 Tf
+50 758 Td
+(Specialization Dossier & Mathematical Foundations | Poojashree K A) Tj
+ET
+0.2 w
+0.7 0.7 0.7 RG
+50 745 m 545 745 l S
+0 0 0 RG
+BT
+/F2 13 Tf
+50 720 Td
+(ACADEMIC PROFILE) Tj
+ET
+BT
+/F1 9.5 Tf
+50 702 Td
+14 TL
+(Institution: Alliance University, Bangalore, Karnataka, India) '
+(Discipline: Bachelor of Technology \(Specialization in Quantum Computing & Applied Mathematics\)) '
+(Key Academic Focus: Quantum Information Theory, Qubit State Vectors, Gate Operations) '
+ET
+BT
+/F2 13 Tf
+50 648 Td
+(MATHEMATICAL & THEORETICAL RIGOR) Tj
+ET
+BT
+/F1 9.5 Tf
+50 630 Td
+14 TL
+(- Linear Algebra: Hermitian operators, spectral decomposition, Hilbert spaces, unitary transforms.) '
+(- Multivariable Calculus: Gradient descent optimization, Jacobians, continuous field simulations.) '
+(- Thermodynamics Probability Modeling: Statistical mechanics, Boltzmann distributions, quantum entropy.) '
+ET
+BT
+/F2 13 Tf
+50 576 Td
+(COMMUNITY & PROFESSIONAL ENGAGEMENT) Tj
+ET
+BT
+/F1 9.5 Tf
+50 558 Td
+14 TL
+(- Active member of Bangalore developer ecosystem.) '
+(- Regular attendee at Red Hat Performance and Scale Group Meetup \(Bangalore chapter\).) '
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1679
+%%EOF

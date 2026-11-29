@@ -1,0 +1,87 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1280 >>
+stream
+BT
+/F2 20 Tf
+50 780 Td
+(Artificial Skin & Tactile Sensing for Soft Robotics) Tj
+ET
+BT
+/F1 10 Tf
+50 758 Td
+(Design and Characterization of Platinum-Cure Silicone & Velostat Matrices | Poojashree K A) Tj
+ET
+0.2 w
+0.7 0.7 0.7 RG
+50 745 m 545 745 l S
+0 0 0 RG
+BT
+/F2 13 Tf
+50 720 Td
+(ABSTRACT) Tj
+ET
+BT
+/F1 9.5 Tf
+50 702 Td
+14 TL
+(Tactile perception in modern robotic manipulation requires compliant, durable, and highly responsive) '
+(sensor surfaces. This paper presents a microcontroller-based flexible tactile sensor constructed) '
+(using Platinum-Cure Silicone \(Ecoflex 00-30\) encapsulating piezoresistive Velostat sheets.) '
+ET
+BT
+/F2 13 Tf
+50 648 Td
+(FABRICATION METHODOLOGY) Tj
+ET
+BT
+/F1 9.5 Tf
+50 630 Td
+14 TL
+(- Precision vacuum degassing and mold curing of two-part platinum-cure silicone polymers.) '
+(- Interleaved conductive copper fabric traces forming an orthogonal sensor node matrix.) '
+(- Microcontroller ADC readouts at high sampling frequencies for real-time contact pressure estimation.) '
+ET
+BT
+/F2 13 Tf
+50 576 Td
+(EXPERIMENTAL RESULTS) Tj
+ET
+BT
+/F1 9.5 Tf
+50 558 Td
+14 TL
+(- Linear response curve characterized between 0.1 N and 12 N contact forces.) '
+(- Negligible hysteresis and high mechanical resilience over 10,000 continuous compression cycles.) '
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1728
+%%EOF
