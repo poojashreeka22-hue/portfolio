@@ -1,12 +1,6 @@
 /**
  * ===================================================================
- *  DOCUMENT VAULT & CLIENT-SIDE INDEXEDDB ENGINE
- *  Poojashree K A — Portfolio
- * ===================================================================
- *  - Combines static PDFs in /documents with client-side IndexedDB
- *  - Full text search & category filtering
- *  - In-browser PDF & Image Preview Modal with download
- *  - Secure Admin Mode (PIN-protected) for uploading & deleting
+ *  DOCUMENT VAULT & CLIENT-SIDE INDEXEDDB ENGINE — ket.lab
  * ===================================================================
  */
 
@@ -28,9 +22,8 @@ class DocumentVault {
     this.renderDocuments();
   }
 
-  // --- 1. IndexedDB Initialization ---
   initIndexedDB() {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       const request = indexedDB.open(this.dbName, this.dbVersion);
 
       request.onupgradeneeded = (e) => {
@@ -48,13 +41,12 @@ class DocumentVault {
       };
 
       request.onerror = (e) => {
-        console.warn('IndexedDB failed to open, using memory fallback:', e.target.error);
+        console.warn('IndexedDB unavailable, using static fallback:', e.target.error);
         resolve(null);
       };
     });
   }
 
-  // --- 2. Admin Authentication ---
   isAdmin() {
     const key = (window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.admin.sessionStorageKey) || 'poojashree_admin_authenticated';
     return sessionStorage.getItem(key) === 'true';
@@ -84,7 +76,7 @@ class DocumentVault {
     adminBadges.forEach(el => {
       if (adminActive) {
         el.classList.remove('hidden');
-        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Admin Mode Active`;
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Admin Active`;
       } else {
         el.classList.add('hidden');
       }
@@ -92,37 +84,21 @@ class DocumentVault {
 
     adminButtons.forEach(btn => {
       if (adminActive) {
-        btn.innerHTML = `<i data-lucide="lock" class="w-3.5 h-3.5"></i> Lock Admin`;
-        btn.classList.add('border-emerald-500/50', 'text-emerald-400');
-        btn.classList.remove('border-slate-700', 'text-slate-400');
+        btn.innerHTML = `<i data-lucide="lock" class="w-3.5 h-3.5"></i><span>Lock Admin</span>`;
+        btn.classList.add('border-emerald-500/50', 'text-emerald-600', 'dark:text-emerald-400');
       } else {
-        btn.innerHTML = `<i data-lucide="key" class="w-3.5 h-3.5"></i> Admin Access`;
-        btn.classList.remove('border-emerald-500/50', 'text-emerald-400');
-        btn.classList.add('border-slate-700', 'text-slate-400');
+        btn.innerHTML = `<i data-lucide="key" class="w-3.5 h-3.5"></i><span>Admin Mode</span>`;
+        btn.classList.remove('border-emerald-500/50', 'text-emerald-600', 'dark:text-emerald-400');
       }
     });
 
-    uploadContainers.forEach(el => {
-      if (adminActive) {
-        el.classList.remove('hidden');
-      } else {
-        el.classList.add('hidden');
-      }
-    });
-
-    visitorNotices.forEach(el => {
-      if (adminActive) {
-        el.classList.add('hidden');
-      } else {
-        el.classList.remove('hidden');
-      }
-    });
+    uploadContainers.forEach(el => el.classList.toggle('hidden', !adminActive));
+    visitorNotices.forEach(el => el.classList.toggle('hidden', adminActive));
 
     if (window.lucide) window.lucide.createIcons();
     this.renderDocuments();
   }
 
-  // --- 3. Retrieve All Documents (Static + IndexedDB) ---
   async getAllDocuments() {
     const staticDocs = (window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.defaultDocuments) || [];
     let customDocs = [];
@@ -144,7 +120,6 @@ class DocumentVault {
     return [...customDocs.reverse(), ...staticDocs];
   }
 
-  // --- 4. Render Documents Grid ---
   async renderDocuments() {
     const container = document.getElementById('vaultDocumentsGrid');
     const emptyState = document.getElementById('vaultEmptyState');
@@ -156,7 +131,7 @@ class DocumentVault {
 
     const filtered = allDocs.filter(doc => {
       const matchesCategory = this.activeCategory === 'All' || doc.category.toLowerCase() === this.activeCategory.toLowerCase();
-      const matchesSearch = !query || 
+      const matchesSearch = !query ||
         (doc.title && doc.title.toLowerCase().includes(query)) ||
         (doc.description && doc.description.toLowerCase().includes(query)) ||
         (doc.tags && doc.tags.some(t => t.toLowerCase().includes(query))) ||
@@ -175,7 +150,6 @@ class DocumentVault {
     }
 
     if (emptyState) emptyState.classList.add('hidden');
-
     const admin = this.isAdmin();
 
     container.innerHTML = filtered.map(doc => {
@@ -184,38 +158,38 @@ class DocumentVault {
       const iconName = isPdf ? 'file-text' : isImg ? 'image' : 'file';
       const isCustom = !doc.isStatic;
 
-      const tagsHtml = (doc.tags || []).map(t => 
-        `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`
+      const tagsHtml = (doc.tags || []).map(t =>
+        `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700/60">${t}</span>`
       ).join('');
 
       return `
-        <div class="tech-card rounded-xl p-5 flex flex-col justify-between group transition-all relative overflow-hidden" data-id="${doc.id}">
+        <div class="lab-card rounded-xl p-5 flex flex-col justify-between group" data-id="${doc.id}">
           <div class="space-y-3">
             <div class="flex items-start justify-between gap-3">
-              <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-500 shrink-0">
-                <i data-lucide="${iconName}" class="w-5 h-5"></i>
+              <div class="w-9 h-9 rounded-lg bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-sky-600 dark:text-sky-400 shrink-0">
+                <i data-lucide="${iconName}" class="w-4 h-4"></i>
               </div>
               <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                <span class="badge-pill bg-cyan-950/40 text-cyan-400 border border-cyan-800/40 text-[11px]">
+                <span class="ket-pill bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
                   ${doc.category}
                 </span>
                 ${isCustom ? `
-                  <span class="badge-pill bg-purple-950/40 text-purple-300 border border-purple-800/40 text-[10px]">
-                    Local IndexedDB
+                  <span class="ket-pill bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                    IndexedDB
                   </span>
                 ` : `
-                  <span class="badge-pill bg-emerald-950/40 text-emerald-400 border border-emerald-800/40 text-[10px]">
-                    Verified Static
+                  <span class="ket-pill bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    Static
                   </span>
                 `}
               </div>
             </div>
 
             <div>
-              <h3 class="font-semibold text-slate-900 dark:text-white text-base group-hover:text-cyan-400 transition-colors line-clamp-2">
+              <h3 class="font-semibold text-zinc-900 dark:text-zinc-50 text-sm sm:text-base group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors line-clamp-2">
                 ${doc.title}
               </h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+              <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1 line-clamp-2 leading-relaxed">
                 ${doc.description || 'No description provided.'}
               </p>
             </div>
@@ -225,32 +199,32 @@ class DocumentVault {
             </div>
           </div>
 
-          <div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <div class="pt-4 mt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
             <div class="font-mono text-[11px]">
-              <span>${doc.fileSize || 'Standard PDF'}</span>
-              ${doc.date ? ` • <span>${doc.date}</span>` : ''}
+              <span>${doc.fileSize || 'PDF'}</span>
+              ${doc.date ? ` · <span>${doc.date}</span>` : ''}
             </div>
 
             <div class="flex items-center gap-1.5">
-              <button 
+              <button
                 onclick="window.vault.previewDocument('${doc.id}')"
-                class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-medium transition-colors flex items-center gap-1">
+                class="px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 font-medium transition-colors inline-flex items-center gap-1">
                 <i data-lucide="eye" class="w-3.5 h-3.5"></i>
                 <span>Preview</span>
               </button>
 
-              <button 
+              <button
                 onclick="window.vault.downloadDocument('${doc.id}')"
-                class="px-2.5 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-medium transition-colors flex items-center gap-1 shadow-sm">
+                class="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-950 font-medium transition-colors inline-flex items-center gap-1">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                 <span>Download</span>
               </button>
 
               ${admin && isCustom ? `
-                <button 
+                <button
                   onclick="window.vault.deleteDocument('${doc.id}')"
                   title="Delete Document (Admin)"
-                  class="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 transition-colors">
+                  class="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-500 transition-colors">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
               ` : ''}
@@ -263,7 +237,6 @@ class DocumentVault {
     if (window.lucide) window.lucide.createIcons();
   }
 
-  // --- 5. Preview Modal ---
   async previewDocument(docId) {
     const allDocs = await this.getAllDocuments();
     const doc = allDocs.find(d => d.id === docId);
@@ -274,11 +247,13 @@ class DocumentVault {
     const modalTitle = document.getElementById('previewModalTitle');
     const modalMeta = document.getElementById('previewModalMeta');
     const frameContainer = document.getElementById('previewFrameContainer');
+    const dlBtn = document.getElementById('downloadFromModalBtn');
 
     if (!modal || !frameContainer) return;
+    if (dlBtn) dlBtn.classList.remove('hidden');
 
     modalTitle.textContent = doc.title;
-    modalMeta.textContent = `${doc.category} • ${doc.fileName} • ${doc.fileSize || 'Standard'}`;
+    modalMeta.textContent = `${doc.category} · ${doc.fileName} · ${doc.fileSize || 'Standard'}`;
 
     const fileUrl = doc.dataUrl || doc.filePath;
     const isPdf = (doc.fileType && doc.fileType.includes('pdf')) || (doc.fileName && doc.fileName.endsWith('.pdf'));
@@ -286,29 +261,29 @@ class DocumentVault {
 
     if (isPdf) {
       frameContainer.innerHTML = `
-        <iframe 
-          src="${fileUrl}#toolbar=1&view=FitH" 
-          class="w-full h-full rounded-b-xl border-0 bg-slate-900"
+        <iframe
+          src="${fileUrl}#toolbar=1&view=FitH"
+          class="w-full h-full rounded-b-xl border-0 bg-zinc-900"
           title="${doc.title}">
         </iframe>
       `;
     } else if (isImg) {
       frameContainer.innerHTML = `
-        <div class="w-full h-full flex items-center justify-center p-6 bg-slate-950/60 overflow-auto">
+        <div class="w-full h-full flex items-center justify-center p-6 bg-zinc-950 overflow-auto">
           <img src="${fileUrl}" alt="${doc.title}" class="max-w-full max-h-full object-contain rounded-lg shadow-lg">
         </div>
       `;
     } else {
       frameContainer.innerHTML = `
-        <div class="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-slate-900 text-slate-300">
-          <i data-lucide="file-text" class="w-16 h-16 text-cyan-400 mb-4"></i>
+        <div class="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-zinc-900 text-zinc-300">
+          <i data-lucide="file-text" class="w-14 h-14 text-sky-400 mb-4"></i>
           <h4 class="text-lg font-semibold mb-2">${doc.fileName}</h4>
-          <p class="text-sm text-slate-400 max-w-md mb-6">${doc.description || 'Binary or document file.'}</p>
-          <button 
+          <p class="text-sm text-zinc-400 max-w-md mb-6">${doc.description || 'Document ready for download.'}</p>
+          <button
             onclick="window.vault.downloadDocument('${doc.id}')"
-            class="px-5 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold flex items-center gap-2">
+            class="px-5 py-2.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-semibold flex items-center gap-2">
             <i data-lucide="download" class="w-4 h-4"></i>
-            Download File to View
+            Download File
           </button>
         </div>
       `;
@@ -328,7 +303,6 @@ class DocumentVault {
     this.currentPreviewDoc = null;
   }
 
-  // --- 6. Download Helper ---
   async downloadDocument(docId) {
     const allDocs = await this.getAllDocuments();
     const doc = allDocs.find(d => d.id === docId);
@@ -347,7 +321,6 @@ class DocumentVault {
     }
   }
 
-  // --- 7. Save Uploaded Document (IndexedDB) ---
   async saveUploadedDocument(fileData) {
     if (!this.db) {
       await this.initIndexedDB();
@@ -358,41 +331,30 @@ class DocumentVault {
         const transaction = this.db.transaction(['documents'], 'readwrite');
         const store = transaction.objectStore('documents');
         const req = store.add(fileData);
-
         req.onsuccess = () => {
           this.renderDocuments();
           resolve(true);
         };
-
-        req.onerror = (e) => {
-          reject(e.target.error);
-        };
+        req.onerror = (e) => reject(e.target.error);
       } catch (err) {
         reject(err);
       }
     });
   }
 
-  // --- 8. Delete Document (IndexedDB) ---
   async deleteDocument(docId) {
     if (!this.isAdmin()) {
-      if (window.showToast) window.showToast('Admin authorization required to delete.', 'error');
+      if (window.showToast) window.showToast('Admin PIN required to delete.', 'error');
       return;
     }
-
-    if (!confirm('Are you sure you want to delete this document from local storage?')) {
-      return;
-    }
-
+    if (!confirm('Delete this uploaded document from local IndexedDB?')) return;
     if (!this.db) return;
 
     try {
       const transaction = this.db.transaction(['documents'], 'readwrite');
-      const store = transaction.objectStore('documents');
-      store.delete(docId);
-
+      transaction.objectStore('documents').delete(docId);
       transaction.oncomplete = () => {
-        if (window.showToast) window.showToast('Document deleted successfully.', 'info');
+        if (window.showToast) window.showToast('Document removed from vault.', 'info');
         this.renderDocuments();
       };
     } catch (err) {
@@ -400,9 +362,7 @@ class DocumentVault {
     }
   }
 
-  // --- 9. Event Listeners & Binding ---
   bindEvents() {
-    // Search input
     const searchInput = document.getElementById('vaultSearchInput');
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
@@ -411,36 +371,32 @@ class DocumentVault {
       });
     }
 
-    // Category filter buttons
     const filterButtons = document.querySelectorAll('.vault-filter-btn');
     filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         filterButtons.forEach(b => {
-          b.classList.remove('bg-cyan-500', 'text-slate-950', 'shadow-sm');
-          b.classList.add('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+          b.classList.remove('bg-zinc-900', 'text-white', 'dark:bg-zinc-100', 'dark:text-zinc-950');
+          b.classList.add('bg-zinc-100', 'dark:bg-zinc-900', 'text-zinc-600', 'dark:text-zinc-400', 'border', 'border-zinc-200', 'dark:border-zinc-800');
         });
-        btn.classList.add('bg-cyan-500', 'text-slate-950', 'shadow-sm');
-        btn.classList.remove('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
-        
+        btn.classList.add('bg-zinc-900', 'text-white', 'dark:bg-zinc-100', 'dark:text-zinc-950');
+        btn.classList.remove('bg-zinc-100', 'dark:bg-zinc-900', 'text-zinc-600', 'dark:text-zinc-400', 'border', 'border-zinc-200', 'dark:border-zinc-800');
+
         this.activeCategory = btn.getAttribute('data-category') || 'All';
         this.renderDocuments();
       });
     });
 
-    // Admin toggle button click
-    const adminToggleButtons = document.querySelectorAll('.admin-toggle-btn');
-    adminToggleButtons.forEach(btn => {
+    document.querySelectorAll('.admin-toggle-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         if (this.isAdmin()) {
           this.setAdmin(false);
-          if (window.showToast) window.showToast('Admin Mode locked. Switched to Visitor View.', 'info');
+          if (window.showToast) window.showToast('Admin Mode locked. Visitor View active.', 'info');
         } else {
           this.openAdminPinModal();
         }
       });
     });
 
-    // Close preview modal buttons
     const closePreviewBtn = document.getElementById('closePreviewModalBtn');
     const previewModalBackdrop = document.getElementById('docPreviewModal');
     if (closePreviewBtn) closePreviewBtn.addEventListener('click', () => this.closePreviewModal());
@@ -450,7 +406,6 @@ class DocumentVault {
       });
     }
 
-    // Close PIN modal
     const closePinBtn = document.getElementById('closePinModalBtn');
     const pinModal = document.getElementById('adminPinModal');
     if (closePinBtn) closePinBtn.addEventListener('click', () => this.closeAdminPinModal());
@@ -460,7 +415,6 @@ class DocumentVault {
       });
     }
 
-    // PIN Submit
     const pinForm = document.getElementById('adminPinForm');
     if (pinForm) {
       pinForm.addEventListener('submit', (e) => {
@@ -472,9 +426,9 @@ class DocumentVault {
           this.setAdmin(true);
           this.closeAdminPinModal();
           pinInput.value = '';
-          if (window.showToast) window.showToast('Admin Mode Unlocked! You can now upload and manage files.', 'success');
+          if (window.showToast) window.showToast('Admin Mode Unlocked!', 'success');
         } else {
-          if (window.showToast) window.showToast('Invalid Admin PIN code. Please try again.', 'error');
+          if (window.showToast) window.showToast('Invalid Admin PIN.', 'error');
           if (pinInput) {
             pinInput.value = '';
             pinInput.focus();
@@ -483,7 +437,6 @@ class DocumentVault {
       });
     }
 
-    // Document Upload Form
     const uploadForm = document.getElementById('vaultUploadForm');
     const fileInput = document.getElementById('vaultFileInput');
     const dropzone = document.getElementById('vaultDropzone');
@@ -491,16 +444,16 @@ class DocumentVault {
     if (dropzone && fileInput) {
       dropzone.addEventListener('click', () => fileInput.click());
 
-      ['dragenter', 'dragover'].forEach(eventName => {
-        dropzone.addEventListener(eventName, (e) => {
+      ['dragenter', 'dragover'].forEach(ev => {
+        dropzone.addEventListener(ev, (e) => {
           e.preventDefault();
           e.stopPropagation();
           dropzone.classList.add('dropzone-active');
         }, false);
       });
 
-      ['dragleave', 'drop'].forEach(eventName => {
-        dropzone.addEventListener(eventName, (e) => {
+      ['dragleave', 'drop'].forEach(ev => {
+        dropzone.addEventListener(ev, (e) => {
           e.preventDefault();
           e.stopPropagation();
           dropzone.classList.remove('dropzone-active');
@@ -508,11 +461,9 @@ class DocumentVault {
       });
 
       dropzone.addEventListener('drop', (e) => {
-        const dt = e.dataTransfer;
-        const files = dt.files;
-        if (files.length > 0) {
-          fileInput.files = files;
-          this.updateSelectedFileUI(files[0]);
+        if (e.dataTransfer.files.length > 0) {
+          fileInput.files = e.dataTransfer.files;
+          this.updateSelectedFileUI(e.dataTransfer.files[0]);
         }
       });
 
@@ -527,14 +478,13 @@ class DocumentVault {
       uploadForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!this.isAdmin()) {
-          if (window.showToast) window.showToast('Please enter your Admin PIN to upload files.', 'error');
           this.openAdminPinModal();
           return;
         }
 
         const file = fileInput.files[0];
         if (!file) {
-          if (window.showToast) window.showToast('Please select a file to upload.', 'error');
+          if (window.showToast) window.showToast('Select a file first.', 'error');
           return;
         }
 
@@ -547,38 +497,32 @@ class DocumentVault {
         const submitBtn = uploadForm.querySelector('button[type="submit"]');
         if (submitBtn) {
           submitBtn.disabled = true;
-          submitBtn.innerHTML = `<span>Saving to IndexedDB...</span>`;
+          submitBtn.innerHTML = `<span>Saving...</span>`;
         }
 
         try {
           const reader = new FileReader();
           reader.onload = async (readEvent) => {
-            const dataUrl = readEvent.target.result;
-            const fileSizeStr = (file.size / 1024) > 1024 
-              ? `${(file.size / (1024 * 1024)).toFixed(1)} MB` 
+            const fileSizeStr = (file.size / 1024) > 1024
+              ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
               : `${(file.size / 1024).toFixed(1)} KB`;
 
-            const docRecord = {
+            await this.saveUploadedDocument({
               id: 'doc_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
-              title: title,
-              category: category,
-              description: description,
-              tags: tags,
+              title,
+              category,
+              description,
+              tags,
               fileName: file.name,
               fileType: file.type || 'application/pdf',
               fileSize: fileSizeStr,
               date: new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
               uploadedAt: Date.now(),
-              dataUrl: dataUrl,
+              dataUrl: readEvent.target.result,
               isStatic: false
-            };
+            });
 
-            await this.saveUploadedDocument(docRecord);
-
-            if (window.showToast) {
-              window.showToast(`Document "${title}" saved to local vault!`, 'success');
-            }
-
+            if (window.showToast) window.showToast(`"${title}" saved to IndexedDB vault!`, 'success');
             uploadForm.reset();
             const fileInfoLabel = document.getElementById('dropzoneFileInfo');
             if (fileInfoLabel) fileInfoLabel.innerHTML = '';
@@ -589,11 +533,9 @@ class DocumentVault {
               if (window.lucide) window.lucide.createIcons();
             }
           };
-
           reader.readAsDataURL(file);
         } catch (err) {
-          console.error('Upload failure:', err);
-          if (window.showToast) window.showToast('Failed to save file: ' + err.message, 'error');
+          if (window.showToast) window.showToast('Failed to save: ' + err.message, 'error');
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = `<i data-lucide="upload-cloud" class="w-4 h-4"></i> Upload to Vault`;
@@ -606,14 +548,14 @@ class DocumentVault {
   updateSelectedFileUI(file) {
     const fileInfoLabel = document.getElementById('dropzoneFileInfo');
     if (!fileInfoLabel) return;
-    const sizeStr = (file.size / 1024) > 1024 
-      ? `${(file.size / (1024 * 1024)).toFixed(1)} MB` 
+    const sizeStr = (file.size / 1024) > 1024
+      ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
       : `${(file.size / 1024).toFixed(1)} KB`;
 
     fileInfoLabel.innerHTML = `
-      <div class="mt-2 text-xs font-mono text-cyan-400 bg-cyan-950/40 border border-cyan-800/40 px-3 py-1.5 rounded inline-flex items-center gap-2">
-        <span>📎 ${file.name}</span>
-        <span class="text-slate-400">(${sizeStr})</span>
+      <div class="mt-2 text-xs font-mono text-sky-500 bg-sky-500/10 border border-sky-500/20 px-3 py-1.5 rounded inline-flex items-center gap-2">
+        <span>${file.name}</span>
+        <span class="text-zinc-400">(${sizeStr})</span>
       </div>
     `;
     const titleInput = document.getElementById('vaultUploadTitle');
@@ -640,7 +582,6 @@ class DocumentVault {
   }
 }
 
-// Instantiate and expose globally
 document.addEventListener('DOMContentLoaded', () => {
   window.vault = new DocumentVault();
 });

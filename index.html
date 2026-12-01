@@ -1,840 +1,408 @@
-<!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Poojashree K A | Portfolio — Quantum Specialization & Python Backend</title>
-  <meta name="description" content="Personal portfolio and academic document vault of Poojashree K A. B.Tech student specializing in Quantum Computing at Alliance University, Python backend APIs, AI/ML, and tactile robotics.">
-  <meta name="keywords" content="Poojashree K A, Quantum Computing, Alliance University, FastAPI, Python Backend, Pytest, Tactile Robotics, Velostat, Machine Learning">
-  <meta name="author" content="Poojashree K A">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FAFAFA" />
+  <meta name="description" content="Poojashree K A — B.Tech Student (Quantum Specialization) at Alliance University, Bengaluru. Embedded prototyping, sensors, and scalable Python REST APIs." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <title>Poojashree K A — Portfolio</title>
 
-  <!-- Favicon Monogram -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2306b6d4%22/><text y=%2265%22 x=%2250%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2250%22 text-anchor=%22middle%22 fill=%22%23090d16%22>PK</text></svg>">
-
-  <!-- Typography: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- =================================================================
+       PROFILE_CONFIG — EDIT ALL LINKS, EMAIL & IMAGE PATHS HERE
+       ================================================================= -->
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              50: '#ecfeff',
-              100: '#cffafe',
-              400: '#22d3ee',
-              500: '#06b6d4',
-              600: '#0891b2',
-              900: '#164e63',
-              950: '#083344'
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          }
+    window.PROFILE_CONFIG = {
+      name: "Poojashree K A",
+      role: "B.Tech Student — Quantum Specialization",
+      location: "Alliance University · Bengaluru, India",
+      linkedinUrl: "https://www.linkedin.com/in/poojashree-k-a", // <-- Paste your exact LinkedIn URL here
+      githubUrl: "https://github.com/poojashreeka22-hue",
+      email: "poojashreeka22@gmail.com",
+      resumeUrl: "./documents/Resume_Poojashree_KA.pdf",
+
+      // Section 2: Hardware, Sensors & Microprojects (16:9 images)
+      hardwareProjects: [
+        {
+          title: "Light-Sensitive Switch (Photodiode Project)",
+          image: "./images/tactile-breadboard.jpg",
+          description:
+            "Built an optical light-sensitive switching circuit using a photodiode and laser setup, integrating analog signal conditioning with op-amps and potentiometers.",
+          tags: ["Photodiode", "Op-Amps", "Potentiometers", "Analog Circuits"]
+        },
+        {
+          title: "Sensor Prototyping & Embedded Exploration",
+          image: "./images/hardware-kit.jpg",
+          description:
+            "Hands-on interfacing and circuit replication (including Circuit Digest designs) across motion, proximity, and gesture sensing modules on microcontroller boards.",
+          tags: ["PIR Sensors", "Ultrasonic", "Hand-Gesture", "Arduino Uno", "ESP32"]
+        },
+        {
+          title: "Smart Dustbin Microproject",
+          date: "Oct 2026",
+          image: "./images/smart-dustbin.jpg",
+          description:
+            "Designed a context-aware prototype analyzing behavioral waste-disposal misuse and encouraging proper disposal habits alongside teammates Nisargashree, Viruthika, and Kaviya.",
+          tags: ["Embedded Systems", "Behavioral Design", "Team Project"]
+        },
+        {
+          title: "Artificial Skin & Tactile Robotics Proposal",
+          date: "Oct 2026",
+          image: "./images/artificial-skin.jpg",
+          docUrl: "./documents/Tactile_Robotics_Research_Whitepaper.pdf",
+          description:
+            "Proposed a microcontroller-based, pressure-sensitive robotic skin combining Platinum-Cure Silicone and Velostat to connect tactile sensing with cognitive robotics concepts.",
+          tags: ["Velostat", "Platinum-Cure Silicone", "Tactile Robotics"]
+        }
+      ],
+
+      // Section 3: Backend & Software Projects (Stacked Horizontal Split Cards)
+      backendProjects: [
+        {
+          title: "Modular FastAPI REST API Suite",
+          date: "Oct 2026",
+          metricBadge: "3,000 Automated Tests",
+          image: "./images/fastapi-laptop.jpg",
+          docUrl: "./documents/FastAPI_Backend_Architecture_Report.pdf",
+          description:
+            "Architected modular Python backend services (item management, calculator, and task management APIs) with strict Pydantic validation and automated pytest suites scaled to 3,000 test cases.",
+          tags: ["Python", "FastAPI", "Pydantic", "pytest", "REST API"]
+        },
+        {
+          title: "Open-Source FastAPI Analysis",
+          date: "Oct 2026",
+          image: "./images/code-diff.jpg",
+          description:
+            "Analyzed GitHub issues and contribution workflows on the official FastAPI repository to study production API architecture and code-review standards.",
+          tags: ["GitHub", "Open Source", "API Design"]
+        },
+        {
+          title: "Engineering Notes & Documentation Platform",
+          date: "Concept · Oct 2026",
+          image: "./images/docs-notebook.jpg",
+          description:
+            "Designed a structured documentation and study-notes sharing web platform tailored for undergraduate engineering students.",
+          tags: ["Web Architecture", "Documentation", "UX"]
+        }
+      ],
+
+      // Section 4: Skills, Coursework & Milestones (16:6 top banner images)
+      skillsSection: {
+        techStack: {
+          title: "Tech Stack & Tools",
+          image: "./images/tech-flatlay.jpg",
+          items: [
+            "Python",
+            "FastAPI",
+            "Pydantic",
+            "pytest",
+            "REST APIs",
+            "VS Code",
+            "GitHub",
+            "GitHub Codespaces",
+            "MATLAB Online (R2026b)",
+            "Arduino Uno",
+            "ESP32",
+            "Photodiodes",
+            "Op-Amps",
+            "PIR & Ultrasonic Sensors"
+          ]
+        },
+        coursework: {
+          title: "Core Coursework — Alliance University",
+          image: "./images/quantum-diffraction.jpg",
+          items: [
+            "Linear Algebra",
+            "Multivariable Calculus",
+            "Thermodynamics Probability Modeling",
+            "Laser-Grating Diffraction",
+            "Neural Networks",
+            "Backpropagation",
+            "Gradient Descent",
+            "LLM Prompt Engineering"
+          ]
+        },
+        milestones: {
+          title: "Events & Onboarding Milestones",
+          image: "./images/redhat-meetup.jpg",
+          items: [
+            "Attended <strong>Performance and Scale Group Meetup (2026Q4)</strong> at the <strong>Red Hat facility in Bengaluru</strong>.",
+            "Completed <strong>1-Week University Induction Program</strong> at Alliance University."
+          ]
         }
       }
-    }
+    };
   </script>
 
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Early theme check: Light Mode is default -->
+  <script>
+    try {
+      if (localStorage.getItem("pka-portfolio-theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (e) {}
+  </script>
 
-  <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="./css/style.css">
+  <!-- Typography: Inter + JetBrains Mono (with system fallbacks in style.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
-<body class="selection:bg-cyan-500/20 selection:text-cyan-400">
+<body>
 
-  <!-- ==============================================
-       TOP NAVIGATION BAR
-       ============================================== -->
-  <header class="sticky top-0 z-40 bg-white/80 dark:bg-[#0b0f19]/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      
-      <!-- Monogram Brand Identity -->
-      <a href="#hero" class="flex items-center gap-3.5 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-indigo-600/30 border border-cyan-500/40 flex items-center justify-center font-mono font-bold text-cyan-500 dark:text-cyan-300 text-sm shadow-sm group-hover:border-cyan-400 transition-colors">
-          PK
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-base tracking-tight text-slate-900 dark:text-white group-hover:text-cyan-400 transition-colors bind-name">
-              Poojashree K A
-            </span>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 font-semibold hidden sm:inline-block">
-              Quantum & Backend
-            </span>
-          </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Alliance University • Bangalore</p>
-        </div>
-      </a>
+  <!-- =================================================================
+       STICKY GLASSMORPHIC TOP BAR
+       ================================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#profile" class="brand-link">poojashree.ka</a>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-        <a href="#about" class="nav-link hover:text-cyan-400 transition-colors">About</a>
-        <a href="#skills" class="nav-link hover:text-cyan-400 transition-colors">Skills</a>
-        <a href="#projects" class="nav-link hover:text-cyan-400 transition-colors">Projects</a>
-        <a href="#vault" class="nav-link hover:text-cyan-400 transition-colors">Document Vault</a>
-        <a href="#contact" class="nav-link hover:text-cyan-400 transition-colors">Contact</a>
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#profile" class="nav-link active">Profile</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#backend" class="nav-link">Backend</a>
+        <a href="#skills" class="nav-link">Skills &amp; Milestones</a>
       </nav>
 
-      <!-- Right Action Items -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <!-- Theme Toggle Button -->
-        <button 
-          class="theme-toggle-btn w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center transition-colors"
-          aria-label="Toggle Theme">
-          <i data-lucide="sun" class="w-4 h-4 text-amber-400"></i>
+      <div class="header-actions">
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="icon-btn"
+          aria-label="Toggle Light and Dark Mode"
+          title="Toggle theme">
+          <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg id="themeIconSun" width="17" height="17" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
         </button>
 
-        <!-- Admin Access Button -->
-        <button 
-          class="admin-toggle-btn hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all">
-          <i data-lucide="key" class="w-3.5 h-3.5"></i>
-          <span>Admin Access</span>
-        </button>
-
-        <!-- Resume Download CTA -->
-        <a 
-          href="documents/Resume_Poojashree_KA.pdf" 
-          download="Resume_Poojashree_KA.pdf"
-          class="bind-resume-btn text-xs font-semibold px-3.5 sm:px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-all shadow-sm shadow-cyan-500/10 flex items-center gap-1.5">
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Resume</span>
-        </a>
-
-        <!-- Mobile Menu Toggle -->
-        <button 
-          id="mobileMenuBtn" 
-          class="md:hidden w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200"
-          aria-label="Toggle Mobile Menu">
-          <i data-lucide="menu" class="w-5 h-5"></i>
+        <button
+          id="mobileNavToggle"
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          aria-label="Toggle navigation menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Menu Drawer -->
-    <div id="mobileMenuDrawer" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0b0f19]/95 backdrop-blur-md px-6 py-5 space-y-4">
-      <nav class="flex flex-col space-y-3 text-sm font-medium text-slate-700 dark:text-slate-300">
-        <a href="#about" class="hover:text-cyan-400 transition-colors py-1">About</a>
-        <a href="#skills" class="hover:text-cyan-400 transition-colors py-1">Skills</a>
-        <a href="#projects" class="hover:text-cyan-400 transition-colors py-1">Projects</a>
-        <a href="#vault" class="hover:text-cyan-400 transition-colors py-1">Document Vault</a>
-        <a href="#contact" class="hover:text-cyan-400 transition-colors py-1">Contact</a>
-      </nav>
-      <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <button class="admin-toggle-btn text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 inline-flex items-center gap-1.5">
-          <i data-lucide="key" class="w-3.5 h-3.5"></i>
-          <span>Admin Access</span>
-        </button>
-        <span class="text-xs font-mono text-slate-400">Bangalore, IN</span>
-      </div>
-    </div>
+    <nav id="mobileNavMenu" class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="#profile">Profile</a>
+      <a href="#projects">Projects</a>
+      <a href="#backend">Backend</a>
+      <a href="#skills">Skills &amp; Milestones</a>
+    </nav>
   </header>
 
-  <main class="relative z-10 flex flex-col">
+  <main class="container">
 
-    <!-- ==============================================
-         1. HERO & ABOUT SECTION
-         ============================================== -->
-    <section id="hero" class="pt-12 sm:pt-20 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12">
-        
-        <!-- Left Content -->
-        <div class="max-w-3xl space-y-6">
-          
-          <!-- Availability Badge -->
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-mono text-cyan-600 dark:text-cyan-400">
-            <span id="heroStatusBadge" class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Available for Internships & Projects
-            </span>
-          </div>
+    <!-- =================================================================
+         SECTION 1 — FIRST SCREEN / HERO (#profile) — TYPOGRAPHY ONLY
+         (Strictly no profile photo, avatar, or monogram circle)
+         ================================================================= -->
+    <section id="profile" class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Poojashree K A</h1>
+        <p class="hero-role">B.Tech Student — Quantum Specialization</p>
+        <p class="hero-location">Alliance University · Bengaluru, India</p>
 
-          <!-- Main Name & Headline -->
-          <div>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-              Hi, I'm <span class="gradient-text bind-name">Poojashree K A</span>
-            </h1>
-            <p class="mt-3 text-lg sm:text-xl font-medium text-slate-700 dark:text-slate-300 leading-snug bind-headline">
-              B.Tech Student (Quantum Specialization) at Alliance University | Python Backend & AI/ML Enthusiast
-            </p>
-          </div>
+        <p class="hero-bio">
+          Engineering student combining quantum coursework, sensor-based embedded prototyping, and scalable Python REST APIs. Focused on building practical hardware-software systems with clean engineering discipline.
+        </p>
 
-          <!-- Detailed Bio with Community Involvement -->
-          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed bind-bio">
-            B.Tech student specializing in Quantum Computing at Alliance University with a strong passion for resilient Python backend engineering, machine learning systems, embedded robotics, and quantum algorithms. Experienced in architecting production-grade FastAPI services with automated pytest test suites scaled to 3,000 cases, and designing tactile silicone sensors. Actively involved in the developer ecosystem as an attendee of the <strong class="text-slate-900 dark:text-slate-200 font-semibold">Red Hat Performance and Scale Group Meetup in Bangalore</strong>.
-          </p>
+        <!-- Direct Clickable LinkedIn & GitHub Logos (>= 44x44px tap targets) + Quick Utilities -->
+        <div class="hero-actions-row">
+          <a
+            data-bind-linkedin
+            href="https://www.linkedin.com/in/poojashree-k-a"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open LinkedIn Profile"
+            data-tooltip="LinkedIn"
+            class="social-logo-btn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+            </svg>
+          </a>
 
-          <!-- Call to Action Buttons -->
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a 
-              href="#projects" 
-              class="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-cyan-500/15 flex items-center gap-2">
-              <i data-lucide="layers" class="w-4 h-4"></i>
-              <span>View Projects</span>
-            </a>
+          <a
+            data-bind-github
+            href="https://github.com/poojashreeka22-hue"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open GitHub Profile"
+            data-tooltip="GitHub"
+            class="social-logo-btn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+            </svg>
+          </a>
 
-            <a 
-              href="documents/Resume_Poojashree_KA.pdf" 
-              download="Resume_Poojashree_KA.pdf"
-              class="bind-resume-btn px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 font-semibold text-sm transition-all flex items-center gap-2">
-              <i data-lucide="file-down" class="w-4 h-4 text-cyan-400"></i>
-              <span>Download Resume</span>
-            </a>
+          <a
+            data-bind-resume
+            href="./documents/Resume_Poojashree_KA.pdf"
+            download="Resume_Poojashree_KA.pdf"
+            class="btn-secondary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Resume PDF</span>
+          </a>
 
-            <a 
-              href="#contact" 
-              class="px-5 py-3 rounded-xl bg-transparent hover:bg-slate-200/50 dark:hover:bg-slate-800/50 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-800 font-medium text-sm transition-all flex items-center gap-1.5">
-              <span>Contact Me</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
-          </div>
-
-          <!-- Quick Socials Bar -->
-          <div class="flex items-center gap-4 pt-3 text-slate-500 dark:text-slate-400">
-            <span class="text-xs font-mono uppercase tracking-wider">Connect:</span>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="bind-github-url hover:text-cyan-400 transition-colors" title="GitHub">
-              <i data-lucide="github" class="w-4 h-4"></i>
-            </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="bind-linkedin-url hover:text-cyan-400 transition-colors" title="LinkedIn">
-              <i data-lucide="linkedin" class="w-4 h-4"></i>
-            </a>
-            <a href="#" class="bind-email-url hover:text-cyan-400 transition-colors" title="Email">
-              <i data-lucide="mail" class="w-4 h-4"></i>
-            </a>
-            <button class="copy-email-btn text-xs font-mono text-cyan-500 hover:underline inline-flex items-center gap-1">
-              <i data-lucide="copy" class="w-3 h-3"></i> Copy Email
-            </button>
-          </div>
-        </div>
-
-        <!-- Right Visual Dossier Card -->
-        <div class="w-full lg:w-96 shrink-0">
-          <div class="tech-card rounded-2xl p-6 sm:p-7 border relative overflow-hidden shadow-xl">
-            <div class="absolute -right-12 -top-12 w-40 h-40 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none"></div>
-            
-            <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
-              <span class="font-mono text-xs uppercase tracking-wider text-cyan-500 dark:text-cyan-400 font-bold">
-                // Scholar Identity
-              </span>
-              <span class="badge-pill bg-slate-100 dark:bg-slate-800 text-[10px] text-slate-500 dark:text-slate-400">
-                Alliance Univ
-              </span>
-            </div>
-
-            <div class="space-y-4 py-4 text-xs">
-              <div>
-                <span class="text-slate-400 block font-mono text-[11px]">Primary Institution</span>
-                <span class="font-semibold text-slate-900 dark:text-white text-sm">Alliance University, Bangalore</span>
-              </div>
-              <div>
-                <span class="text-slate-400 block font-mono text-[11px]">Degree & Specialization</span>
-                <span class="font-semibold text-slate-900 dark:text-white text-sm">B.Tech in Quantum Computing</span>
-              </div>
-              <div>
-                <span class="text-slate-400 block font-mono text-[11px]">Core Backend Stack</span>
-                <span class="font-mono text-cyan-600 dark:text-cyan-400 font-semibold">Python • FastAPI • Pydantic • pytest</span>
-              </div>
-              <div>
-                <span class="text-slate-400 block font-mono text-[11px]">Community Involvement</span>
-                <span class="text-slate-700 dark:text-slate-300">Red Hat Performance & Scale Group Meetup (BLR)</span>
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
-              <span class="text-slate-500 dark:text-slate-400 font-mono">Location: Bangalore, IN</span>
-              <a href="#vault" class="text-cyan-500 hover:underline font-semibold flex items-center gap-1">
-                <span>View Dossier</span>
-                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Hero Stats Grid -->
-      <div id="heroStatsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
-        <!-- Injected dynamically via app.js -->
-      </div>
-    </section>
-
-    <!-- ==============================================
-         ABOUT SECTION ANCHOR & HIGHLIGHT
-         ============================================== -->
-    <section id="about" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-      <div class="tech-card rounded-2xl p-6 sm:p-10 border">
-        <div class="max-w-3xl">
-          <span class="badge-pill bg-cyan-500/10 text-cyan-500 dark:text-cyan-400 border border-cyan-500/20 text-xs mb-3">
-            01. Background & Vision
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-2">
-            Engineering at the Intersection of Scalable Code, Quantum Physics & Tactile Hardware
-          </h2>
-          <p class="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            I am driven by deep technical curiosity — whether it is mathematically proving unitary transformations in quantum information, writing asynchronous Python services that survive 3,000 automated pytest cases without regression, or synthesizing Platinum-Cure silicone surfaces embedded with Velostat matrices for tactile soft robotics.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
-            <div class="space-y-1">
-              <div class="font-mono text-cyan-400 text-sm font-bold">01 / Backend Systems</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Strict Pydantic models, async FastAPI controllers, deterministic test pipelines.</p>
-            </div>
-            <div class="space-y-1">
-              <div class="font-mono text-cyan-400 text-sm font-bold">02 / Soft Robotics & Hardware</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Microcontroller ADC readouts, piezoresistive arrays, compliant silicone skins.</p>
-            </div>
-            <div class="space-y-1">
-              <div class="font-mono text-cyan-400 text-sm font-bold">03 / Quantum & Math</div>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Linear algebra, spectral decomposition, multivariable calculus & probability modeling.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==============================================
-         2. SKILLS SECTION (CATEGORIZED GRID)
-         ============================================== -->
-    <section id="skills" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-        <div>
-          <span class="badge-pill bg-cyan-500/10 text-cyan-500 dark:text-cyan-400 border border-cyan-500/20 text-xs">
-            02. Technical Arsenal
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
-            Skills & Core Competencies
-          </h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
-            A comprehensive overview of programming frameworks, mathematical modeling, and hardware prototyping tools.
-          </p>
-        </div>
-        <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
-          Total Competencies: <span class="text-cyan-400 font-bold">18 Tech Stacks</span>
-        </div>
-      </div>
-
-      <!-- Skills Grid (Injected dynamically from config.js) -->
-      <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Rendered via js/app.js -->
-      </div>
-    </section>
-
-    <!-- ==============================================
-         3. PROJECTS SECTION (INTERACTIVE CARDS)
-         ============================================== -->
-    <section id="projects" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div>
-          <span class="badge-pill bg-cyan-500/10 text-cyan-500 dark:text-cyan-400 border border-cyan-500/20 text-xs">
-            03. Engineering Portfolio
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
-            Featured Projects & Implementations
-          </h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
-            Production-grade backend architectures, tactile robotics surfaces, and behavioral IoT prototypes.
-          </p>
-        </div>
-
-        <!-- Category Filters -->
-        <div class="flex items-center gap-2 flex-wrap">
-          <button class="project-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition-all shadow-sm" data-category="All">
-            All Projects
-          </button>
-          <button class="project-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-cyan-400 transition-all" data-category="Backend">
-            Backend
-          </button>
-          <button class="project-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-cyan-400 transition-all" data-category="Hardware">
-            Robotics & Hardware
-          </button>
-          <button class="project-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-cyan-400 transition-all" data-category="IoT">
-            IoT & Embedded
-          </button>
-        </div>
-      </div>
-
-      <!-- Projects Grid (Injected dynamically from config.js) -->
-      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Rendered via js/app.js -->
-      </div>
-    </section>
-
-    <!-- ==============================================
-         4. DOCUMENT VAULT (UPLOAD, PREVIEW & DOWNLOAD)
-         ============================================== -->
-    <section id="vault" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-      <div class="border-t border-slate-200 dark:border-slate-800 pt-16">
-        
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div>
-            <div class="flex items-center gap-3">
-              <span class="badge-pill bg-cyan-500/10 text-cyan-500 dark:text-cyan-400 border border-cyan-500/20 text-xs">
-                04. Academic & Research Vault
-              </span>
-              <span class="admin-status-badge hidden text-xs font-mono text-emerald-400 bg-emerald-950/40 border border-emerald-800/40 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                Admin Mode Active
-              </span>
-            </div>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
-              Documents & Certificates Vault
-            </h2>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-2xl">
-              Inspect verified academic reports, technical whitepapers, and certifications. Preview in-browser or download original PDF copies. Client-side persistence is powered by IndexedDB with instant static fallback.
-            </p>
-          </div>
-
-          <!-- Vault Controls: Search & Category Filter -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <!-- Search Bar -->
-            <div class="relative">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input 
-                id="vaultSearchInput" 
-                type="text" 
-                placeholder="Search documents or tags..."
-                class="w-full sm:w-64 pl-9 pr-3.5 py-2 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors">
-            </div>
-
-            <!-- Admin Access Toggle Button -->
-            <button class="admin-toggle-btn px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors">
-              <i data-lucide="key" class="w-3.5 h-3.5"></i>
-              <span>Admin Access</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Category Filter Tabs & File Count -->
-        <div class="flex items-center justify-between gap-4 flex-wrap pb-6 border-b border-slate-200 dark:border-slate-800">
-          <div class="flex items-center gap-2 flex-wrap">
-            <button class="vault-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition-all shadow-sm" data-category="All">
-              All Files
-            </button>
-            <button class="vault-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-cyan-400 transition-all" data-category="Resume">
-              Resume
-            </button>
-            <button class="vault-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-cyan-400 transition-all" data-category="Certificates">
-              Certificates
-            </button>
-            <button class="vault-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-cyan-400 transition-all" data-category="Academic Reports">
-              Academic Reports
-            </button>
-          </div>
-
-          <div class="text-xs font-mono text-slate-500 dark:text-slate-400 flex items-center gap-2">
-            <span>Showing:</span>
-            <span id="vaultCountBadge" class="text-cyan-400 font-bold">4 files</span>
-          </div>
-        </div>
-
-        <!-- Visitor Notice (Shown when in Visitor mode) -->
-        <div class="visitor-admin-prompt my-6 p-4 rounded-xl bg-slate-100/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between flex-wrap gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-              <i data-lucide="shield-check" class="w-4 h-4"></i>
-            </div>
-            <div>
-              <p class="text-xs font-semibold text-slate-900 dark:text-white">Public Visitor Mode</p>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">You can preview and download any document. Are you Poojashree? Unlock Admin Mode to upload new PDFs or manage documents.</p>
-            </div>
-          </div>
-          <button class="admin-toggle-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition-colors inline-flex items-center gap-1.5">
-            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-            <span>Unlock Admin Mode</span>
+          <button id="copyEmailBtn" type="button" class="btn-secondary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Copy Email</span>
           </button>
         </div>
 
-        <!-- Admin Upload Area (Revealed only in Admin Mode) -->
-        <div class="admin-upload-zone hidden my-8 p-6 sm:p-8 rounded-2xl tech-card border border-cyan-500/30">
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center gap-2">
-              <i data-lucide="upload-cloud" class="w-5 h-5 text-cyan-400"></i>
-              <h3 class="font-bold text-slate-900 dark:text-white text-base">Admin Upload Center (IndexedDB Client Storage)</h3>
-            </div>
-            <span class="text-xs font-mono text-cyan-400">Persistent in Browser</span>
-          </div>
-
-          <form id="vaultUploadForm" class="space-y-4">
-            <!-- Drag and Drop Box -->
-            <div id="vaultDropzone" class="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-cyan-500 rounded-xl p-8 text-center cursor-pointer transition-all bg-slate-50/50 dark:bg-slate-900/40">
-              <input type="file" id="vaultFileInput" class="hidden" accept=".pdf,image/*,.doc,.docx,.txt">
-              <i data-lucide="file-up" class="w-10 h-10 text-cyan-500 mx-auto mb-2"></i>
-              <p class="text-xs font-semibold text-slate-900 dark:text-white">Click to browse or drag and drop a PDF or image file</p>
-              <p class="text-[11px] text-slate-400 mt-1">Supports PDF, PNG, JPG (Client-side IndexedDB persistence)</p>
-              <div id="dropzoneFileInfo"></div>
-            </div>
-
-            <!-- Upload Meta Inputs -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-mono text-slate-400 mb-1">Document Title</label>
-                <input type="text" id="vaultUploadTitle" placeholder="e.g. Quantum Algorithms Seminar" class="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500">
-              </div>
-
-              <div>
-                <label class="block text-xs font-mono text-slate-400 mb-1">Category</label>
-                <select id="vaultUploadCategory" class="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500">
-                  <option value="Academic Reports">Academic Reports</option>
-                  <option value="Resume">Resume</option>
-                  <option value="Certificates">Certificates</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-xs font-mono text-slate-400 mb-1">Tags (comma separated)</label>
-                <input type="text" id="vaultUploadTags" placeholder="e.g. Qiskit, Python, Lab" class="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500">
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-mono text-slate-400 mb-1">Short Description</label>
-              <textarea id="vaultUploadDesc" rows="2" placeholder="Brief summary of the document contents..." class="w-full px-3 py-2 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500"></textarea>
-            </div>
-
-            <div class="flex items-center justify-end gap-3 pt-2">
-              <button type="submit" class="px-5 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 transition-colors shadow-sm">
-                <i data-lucide="upload-cloud" class="w-4 h-4"></i>
-                <span>Upload to Vault</span>
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Documents Grid -->
-        <div id="vaultDocumentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-5 mt-6">
-          <!-- Rendered via js/vault.js -->
-        </div>
-
-        <!-- Empty State -->
-        <div id="vaultEmptyState" class="hidden py-16 text-center">
-          <i data-lucide="folder-search" class="w-12 h-12 text-slate-400 mx-auto mb-3"></i>
-          <h4 class="text-base font-semibold text-slate-900 dark:text-white">No documents match your query</h4>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Try modifying your search keywords or resetting the category filter.</p>
-        </div>
-
+        <a href="#projects" class="explore-link">Explore Projects ↓</a>
       </div>
     </section>
 
-    <!-- ==============================================
-         5. CONTACT SECTION
-         ============================================== -->
-    <section id="contact" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-      <div class="border-t border-slate-200 dark:border-slate-800 pt-16">
-        
-        <div class="max-w-2xl mb-10">
-          <span class="badge-pill bg-cyan-500/10 text-cyan-500 dark:text-cyan-400 border border-cyan-500/20 text-xs">
-            05. Get In Touch
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">
-            Let's Collaborate & Connect
-          </h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Interested in backend API architecture, quantum research, tactile robotics, or internship opportunities? Reach out directly using the form below or through my professional channels.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          <!-- Left: Direct Contact Information Cards -->
-          <div class="lg:col-span-5 space-y-4">
-            
-            <!-- Email Card -->
-            <div class="tech-card rounded-xl p-5 border flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-500 shrink-0">
-                <i data-lucide="mail" class="w-5 h-5"></i>
-              </div>
-              <div class="flex-1 min-w-0">
-                <span class="text-xs text-slate-400 font-mono block">Direct Email</span>
-                <a href="#" class="bind-email-url text-sm font-semibold text-slate-900 dark:text-white hover:text-cyan-400 transition-colors truncate block bind-email-text">
-                  poojashree.ka@example.com
-                </a>
-                <button class="copy-email-btn text-xs text-cyan-500 hover:underline mt-1 inline-flex items-center gap-1 font-mono">
-                  <i data-lucide="copy" class="w-3 h-3"></i> Copy to clipboard
-                </button>
-              </div>
-            </div>
-
-            <!-- LinkedIn Card -->
-            <div class="tech-card rounded-xl p-5 border flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-500 shrink-0">
-                <i data-lucide="linkedin" class="w-5 h-5"></i>
-              </div>
-              <div class="flex-1 min-w-0">
-                <span class="text-xs text-slate-400 font-mono block">LinkedIn Profile</span>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="bind-linkedin-url text-sm font-semibold text-slate-900 dark:text-white hover:text-cyan-400 transition-colors block">
-                  linkedin.com/in/poojashree-ka
-                </a>
-                <span class="text-[11px] text-slate-500 dark:text-slate-400">Professional networking & career updates</span>
-              </div>
-            </div>
-
-            <!-- GitHub Card -->
-            <div class="tech-card rounded-xl p-5 border flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
-                <i data-lucide="github" class="w-5 h-5"></i>
-              </div>
-              <div class="flex-1 min-w-0">
-                <span class="text-xs text-slate-400 font-mono block">GitHub Repositories</span>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="bind-github-url text-sm font-semibold text-slate-900 dark:text-white hover:text-cyan-400 transition-colors block">
-                  github.com/poojashree-ka
-                </a>
-                <span class="text-[11px] text-slate-500 dark:text-slate-400">Open-source code, test suites & robotics</span>
-              </div>
-            </div>
-
-            <!-- Location & Community Card -->
-            <div class="tech-card rounded-xl p-5 border flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
-                <i data-lucide="map-pin" class="w-5 h-5"></i>
-              </div>
-              <div class="flex-1 min-w-0">
-                <span class="text-xs text-slate-400 font-mono block">Location & Community</span>
-                <p class="text-sm font-semibold text-slate-900 dark:text-white bind-location-text">
-                  Bangalore, Karnataka, India
-                </p>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                  Attendee @ Red Hat Performance & Scale Group BLR
-                </p>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Right: Interactive Contact Form (Web3Forms / Formspree) -->
-          <div class="lg:col-span-7">
-            <div class="tech-card rounded-2xl p-6 sm:p-8 border">
-              
-              <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
-                <div>
-                  <h3 class="font-bold text-lg text-slate-900 dark:text-white">Send a Message</h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">Directly dispatched to Poojashree's inbox.</p>
-                </div>
-                <span class="badge-pill bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 text-[10px]">
-                  100% Free Endpoint
-                </span>
-              </div>
-
-              <!-- Form wired to Web3Forms / Formspree via config.js -->
-              <form id="portfolioContactForm" class="space-y-4">
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label class="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">Your Name *</label>
-                    <input 
-                      type="text" 
-                      name="name" 
-                      required 
-                      placeholder="e.g. Alex Sharma" 
-                      class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors">
-                  </div>
-
-                  <div>
-                    <label class="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">Your Email Address *</label>
-                    <input 
-                      type="email" 
-                      name="email" 
-                      required 
-                      placeholder="e.g. alex@company.com" 
-                      class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors">
-                  </div>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">Subject</label>
-                  <input 
-                    type="text" 
-                    name="subject" 
-                    placeholder="e.g. Internship Inquiry / Backend API Collaboration" 
-                    class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors">
-                </div>
-
-                <div>
-                  <label class="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">Message *</label>
-                  <textarea 
-                    name="message" 
-                    required 
-                    rows="4" 
-                    placeholder="Write your note, project inquiry, or collaboration idea here..." 
-                    class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors"></textarea>
-                </div>
-
-                <div class="flex items-center justify-between pt-2">
-                  <span class="text-[11px] text-slate-400">
-                    Configured via <code class="text-cyan-400">config.js</code>
-                  </span>
-                  
-                  <button 
-                    type="submit" 
-                    class="px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm inline-flex items-center gap-2 transition-all shadow-md shadow-cyan-500/10">
-                    <i data-lucide="send" class="w-4 h-4"></i>
-                    <span>Transmit Message</span>
-                  </button>
-                </div>
-
-              </form>
-
-            </div>
-          </div>
-
-        </div>
-
+    <!-- =================================================================
+         SECTION 2 — HARDWARE, SENSORS & MICROPROJECTS (#projects)
+         ================================================================= -->
+    <section id="projects" class="page-section">
+      <div class="section-header">
+        <p class="section-eyebrow">01 / Hardware &amp; Microprojects</p>
+        <h2 class="section-title">Hardware, Sensors &amp; Microprojects</h2>
+        <p class="section-subtitle">
+          Analog sensor conditioning, microcontroller interfacing, and human-centered embedded prototypes. Click any card to inspect.
+        </p>
       </div>
+
+      <div id="hardwareProjectsGrid" class="bento-grid"></div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 3 — BACKEND & SOFTWARE PROJECTS (#backend)
+         ================================================================= -->
+    <section id="backend" class="page-section">
+      <div class="section-header">
+        <p class="section-eyebrow">02 / Backend &amp; Software</p>
+        <h2 class="section-title">Backend &amp; Software Projects</h2>
+        <p class="section-subtitle">
+          Modular REST API architecture, automated verification suites, and open-source engineering workflows.
+        </p>
+      </div>
+
+      <div id="backendProjectsList" class="split-stack"></div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 4 — SKILLS, COURSEWORK & MILESTONES (#skills)
+         ================================================================= -->
+    <section id="skills" class="page-section">
+      <div class="section-header">
+        <p class="section-eyebrow">03 / Foundations &amp; Community</p>
+        <h2 class="section-title">Skills, Coursework &amp; Milestones</h2>
+        <p class="section-subtitle">
+          Tools, quantitative foundations at Alliance University, and developer community events in Bengaluru.
+        </p>
+      </div>
+
+      <div id="skillsMilestonesGrid" class="three-col-grid"></div>
     </section>
 
   </main>
 
-  <!-- ==============================================
-       FOOTER
-       ============================================== -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-[#090d16]/80 backdrop-blur-md py-12 px-4 sm:px-6 lg:px-8 mt-16 transition-colors">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-slate-500 dark:text-slate-400">
-      
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center font-mono font-bold text-cyan-400 text-xs">
-          PK
-        </div>
-        <div>
-          <span class="font-bold text-slate-900 dark:text-white bind-name">Poojashree K A</span>
-          <p class="text-[11px]">B.Tech Quantum Specialization • Alliance University</p>
-        </div>
+  <!-- =================================================================
+       MINIMAL FOOTER
+       ================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">&copy; 2026 Poojashree K A</span>
+        <span class="footer-sep">|</span>
+        <a data-bind-email-link href="mailto:poojashreeka22@gmail.com" class="footer-email">
+          <span data-bind-email-text>poojashreeka22@gmail.com</span>
+        </a>
       </div>
 
-      <div class="flex items-center gap-6">
-        <a href="#hero" class="hover:text-cyan-400 transition-colors">Home</a>
-        <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
-        <a href="#skills" class="hover:text-cyan-400 transition-colors">Skills</a>
-        <a href="#projects" class="hover:text-cyan-400 transition-colors">Projects</a>
-        <a href="#vault" class="hover:text-cyan-400 transition-colors">Documents</a>
-        <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
-      </div>
+      <div class="footer-right">
+        <a
+          data-bind-linkedin
+          href="https://www.linkedin.com/in/poojashree-k-a"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          title="LinkedIn"
+          class="footer-icon-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+          </svg>
+        </a>
 
-      <div class="flex items-center gap-2 font-mono text-[11px]">
-        <span>Deployable Free on</span>
-        <span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-cyan-400 font-semibold">GitHub Pages / Vercel</span>
-      </div>
+        <a
+          data-bind-github
+          href="https://github.com/poojashreeka22-hue"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          title="GitHub"
+          class="footer-icon-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+          </svg>
+        </a>
 
+        <a href="#profile" class="back-to-top">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 
-  <!-- ==============================================
-       FLOATING BACK TO TOP BUTTON
-       ============================================== -->
-  <button 
-    id="backToTopBtn" 
-    class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/20 opacity-0 pointer-events-none transition-all duration-300"
-    title="Back to Top">
-    <i data-lucide="arrow-up" class="w-5 h-5"></i>
-  </button>
-
-  <!-- ==============================================
-       MODAL 1: DOCUMENT PREVIEW MODAL
-       ============================================== -->
-  <div id="docPreviewModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-sm">
-    <div class="modal-content w-full max-w-5xl h-[85vh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-      
-      <!-- Modal Header -->
-      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900/80 shrink-0">
-        <div class="min-w-0">
-          <h3 id="previewModalTitle" class="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
-            Document Preview
-          </h3>
-          <p id="previewModalMeta" class="text-xs text-slate-500 dark:text-slate-400 font-mono truncate">
-            Category • File • Size
-          </p>
+  <!-- =================================================================
+       INTERACTIVE PROJECT DETAIL / LIGHTBOX MODAL
+       ================================================================= -->
+  <div id="projectModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span id="modalMeta" class="section-eyebrow" style="margin-bottom:4px;display:block">Project</span>
+          <h3 id="modalTitle" class="card-title" style="font-size:1.35rem">Project Title</h3>
         </div>
-
-        <div class="flex items-center gap-2">
-          <button 
-            id="downloadFromModalBtn" 
-            onclick="if(window.vault && window.vault.currentPreviewDoc) window.vault.downloadDocument(window.vault.currentPreviewDoc.id)"
-            class="px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs inline-flex items-center gap-1.5 transition-colors">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">Download</span>
-          </button>
-
-          <button 
-            id="closePreviewModalBtn" 
-            class="p-2 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors"
-            title="Close Preview">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Preview Iframe / Image Frame -->
-      <div id="previewFrameContainer" class="flex-1 w-full h-full overflow-hidden bg-slate-100 dark:bg-slate-950">
-        <!-- Rendered dynamically -->
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ==============================================
-       MODAL 2: ADMIN PIN AUTHENTICATION MODAL
-       ============================================== -->
-  <div id="adminPinModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-    <div class="modal-content w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl p-6">
-      
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-500">
-            <i data-lucide="shield-alert" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <h4 class="font-bold text-sm text-slate-900 dark:text-white">Admin Authentication</h4>
-            <p class="text-[11px] text-slate-400">Unlock Document Uploads</p>
-          </div>
-        </div>
-        <button id="closePinModalBtn" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400">
-          <i data-lucide="x" class="w-4 h-4"></i>
+        <button id="modalCloseBtn" type="button" class="modal-close-btn" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
         </button>
       </div>
 
-      <form id="adminPinForm" class="mt-5 space-y-4">
-        <div>
-          <label class="block text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">
-            Enter Admin PIN Code:
-          </label>
-          <input 
-            type="password" 
-            id="adminPinInput" 
-            maxlength="10" 
-            required 
-            placeholder="Default PIN: 1234"
-            class="w-full px-3.5 py-2.5 text-center text-lg tracking-widest font-mono rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500">
-          <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1.5 text-center">
-            Default PIN is <code class="text-cyan-400">1234</code>. Configurable in <code class="text-cyan-400">config.js</code>.
-          </p>
-        </div>
+      <div class="media-frame aspect-16-9" style="margin-bottom:16px">
+        <img id="modalImage" src="" alt="Project detail" />
+      </div>
 
-        <div class="flex items-center gap-2 pt-1">
-          <button 
-            type="button" 
-            onclick="document.getElementById('adminPinModal').classList.remove('open')"
-            class="flex-1 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium text-slate-700 dark:text-slate-300">
-            Cancel
-          </button>
-          <button 
-            type="submit" 
-            class="flex-1 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition-colors shadow-sm">
-            Unlock Admin
-          </button>
-        </div>
-      </form>
+      <p id="modalDesc" class="card-desc"></p>
+      <div id="modalTags" class="tags-row"></div>
 
+      <div style="margin-top:18px;display:flex;justify-content:flex-end">
+        <a id="modalDocLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display:none">
+          <span>Open Report PDF</span>
+          <span>↗</span>
+        </a>
+      </div>
     </div>
   </div>
 
-  <!-- Scripts -->
-  <script src="./config.js"></script>
-  <script src="./js/vault.js"></script>
+  <!-- Toast Notification -->
+  <div id="toastAlert" class="toast" role="status" aria-live="polite"></div>
+
   <script src="./js/app.js"></script>
 </body>
 </html>

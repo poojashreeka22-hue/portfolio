@@ -1,0 +1,29 @@
+# Secrets & Environment
+.env
+.env.local
+.env.example
+
+# Dependencies & Caches
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+
+# IDE
+.vscode/
+
+# Unrelated workspace files / scripts (keep portfolio repo clean)
+Poojashree/
+QUASARStudents/
+practcal-partice/
+db/
+src/
+tests/
+Dockerfile
+docker-compose.yml
+manufacturing.py
+manufacturing_utils.py
+generate_sample_docs.py
+partcal parctice.txt
+package-lock.json
+public/
