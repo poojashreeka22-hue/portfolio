@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#FAFAFA" />
-  <meta name="description" content="Poojashree K A — B.Tech Student (Quantum Specialization) at Alliance University, Bengaluru. Embedded prototyping, sensors, and scalable Python REST APIs." />
+  <meta name="description" content="Poojashree K A — B.Tech Student (Quantum Specialization) at Alliance University, Bengaluru. Makers Lab documentation portal and technical skills." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <title>Poojashree K A — Portfolio</title>
+  <title>Poojashree K A — Makers Lab &amp; Skills</title>
 
   <!-- =================================================================
-       PROFILE_CONFIG — EDIT ALL LINKS, EMAIL & IMAGE PATHS HERE
+       PROFILE_CONFIG — EDIT LINKS, STATIC LAB PDFS & SKILLS HERE
        ================================================================= -->
   <script>
     window.PROFILE_CONFIG = {
@@ -19,122 +19,82 @@
       linkedinUrl: "https://www.linkedin.com/in/poojashree-k-a", // <-- Paste your exact LinkedIn URL here
       githubUrl: "https://github.com/poojashreeka22-hue",
       email: "poojashreeka22@gmail.com",
-      resumeUrl: "./documents/Resume_Poojashree_KA.pdf",
 
-      // Section 2: Hardware, Sensors & Microprojects (16:9 images)
-      hardwareProjects: [
+      // Permanent static Makers Lab PDFs placed inside /documents/
+      // Add new files to /documents/ and register them below so your instructor can view them from any device!
+      staticDocuments: [
         {
-          title: "Light-Sensitive Switch (Photodiode Project)",
-          image: "./images/tactile-breadboard.jpg",
-          description:
-            "Built an optical light-sensitive switching circuit using a photodiode and laser setup, integrating analog signal conditioning with op-amps and potentiometers.",
-          tags: ["Photodiode", "Op-Amps", "Potentiometers", "Analog Circuits"]
-        },
-        {
-          title: "Sensor Prototyping & Embedded Exploration",
-          image: "./images/hardware-kit.jpg",
-          description:
-            "Hands-on interfacing and circuit replication (including Circuit Digest designs) across motion, proximity, and gesture sensing modules on microcontroller boards.",
-          tags: ["PIR Sensors", "Ultrasonic", "Hand-Gesture", "Arduino Uno", "ESP32"]
-        },
-        {
-          title: "Smart Dustbin Microproject",
-          date: "Oct 2026",
-          image: "./images/smart-dustbin.jpg",
-          description:
-            "Designed a context-aware prototype analyzing behavioral waste-disposal misuse and encouraging proper disposal habits alongside teammates Nisargashree, Viruthika, and Kaviya.",
-          tags: ["Embedded Systems", "Behavioral Design", "Team Project"]
-        },
-        {
-          title: "Artificial Skin & Tactile Robotics Proposal",
-          date: "Oct 2026",
-          image: "./images/artificial-skin.jpg",
-          docUrl: "./documents/Tactile_Robotics_Research_Whitepaper.pdf",
-          description:
-            "Proposed a microcontroller-based, pressure-sensitive robotic skin combining Platinum-Cure Silicone and Velostat to connect tactile sensing with cognitive robotics concepts.",
-          tags: ["Velostat", "Platinum-Cure Silicone", "Tactile Robotics"]
+          id: "makers-sample-01",
+          labNumber: "Sample Lab",
+          title: "Makers Lab Assignment — Documentation Template",
+          category: "Lab Reports",
+          notes: "Sample documentation layout showing how lab PDFs preview directly in the browser for instructor review.",
+          fileName: "Makers_Lab_Assignment_01.pdf",
+          filePath: "./documents/Makers_Lab_Assignment_01.pdf",
+          fileType: "application/pdf",
+          fileSize: "1.4 KB",
+          date: "Dec 2026",
+          isStatic: true
         }
       ],
 
-      // Section 3: Backend & Software Projects (Stacked Horizontal Split Cards)
-      backendProjects: [
+      // Skills Section
+      skills: [
         {
-          title: "Modular FastAPI REST API Suite",
-          date: "Oct 2026",
-          metricBadge: "3,000 Automated Tests",
-          image: "./images/fastapi-laptop.jpg",
-          docUrl: "./documents/FastAPI_Backend_Architecture_Report.pdf",
-          description:
-            "Architected modular Python backend services (item management, calculator, and task management APIs) with strict Pydantic validation and automated pytest suites scaled to 3,000 test cases.",
-          tags: ["Python", "FastAPI", "Pydantic", "pytest", "REST API"]
+          code: "01 · Makers Lab & Hardware",
+          category: "Hardware & Prototyping",
+          items: [
+            "Arduino Uno",
+            "ESP32",
+            "Circuit Prototyping",
+            "Breadboard Testing",
+            "Photodiodes",
+            "Op-Amps",
+            "Potentiometers",
+            "PIR Motion Sensors",
+            "Ultrasonic (HC-SR04)",
+            "Tactile Sensors (Velostat)"
+          ]
         },
         {
-          title: "Open-Source FastAPI Analysis",
-          date: "Oct 2026",
-          image: "./images/code-diff.jpg",
-          description:
-            "Analyzed GitHub issues and contribution workflows on the official FastAPI repository to study production API architecture and code-review standards.",
-          tags: ["GitHub", "Open Source", "API Design"]
-        },
-        {
-          title: "Engineering Notes & Documentation Platform",
-          date: "Concept · Oct 2026",
-          image: "./images/docs-notebook.jpg",
-          description:
-            "Designed a structured documentation and study-notes sharing web platform tailored for undergraduate engineering students.",
-          tags: ["Web Architecture", "Documentation", "UX"]
-        }
-      ],
-
-      // Section 4: Skills, Coursework & Milestones (16:6 top banner images)
-      skillsSection: {
-        techStack: {
-          title: "Tech Stack & Tools",
-          image: "./images/tech-flatlay.jpg",
+          code: "02 · Programming & Tools",
+          category: "Software & Development",
           items: [
             "Python",
             "FastAPI",
             "Pydantic",
             "pytest",
             "REST APIs",
-            "VS Code",
-            "GitHub",
+            "Git & GitHub",
             "GitHub Codespaces",
-            "MATLAB Online (R2026b)",
-            "Arduino Uno",
-            "ESP32",
-            "Photodiodes",
-            "Op-Amps",
-            "PIR & Ultrasonic Sensors"
+            "VS Code",
+            "MATLAB Online (R2026b)"
           ]
         },
-        coursework: {
-          title: "Core Coursework — Alliance University",
-          image: "./images/quantum-diffraction.jpg",
+        {
+          code: "03 · Math, AI & Quantum",
+          category: "Coursework & Simulation",
           items: [
             "Linear Algebra",
             "Multivariable Calculus",
             "Thermodynamics Probability Modeling",
             "Laser-Grating Diffraction",
             "Neural Networks",
-            "Backpropagation",
-            "Gradient Descent",
+            "Machine Learning",
+            "Backpropagation & Gradient Descent",
             "LLM Prompt Engineering"
           ]
-        },
-        milestones: {
-          title: "Events & Onboarding Milestones",
-          image: "./images/redhat-meetup.jpg",
-          items: [
-            "Attended <strong>Performance and Scale Group Meetup (2026Q4)</strong> at the <strong>Red Hat facility in Bengaluru</strong>.",
-            "Completed <strong>1-Week University Induction Program</strong> at Alliance University."
-          ]
         }
-      }
+      ],
+
+      milestones: [
+        "Completed <strong>1-Week University Induction Program</strong> at <strong>Alliance University</strong>, Bengaluru.",
+        "Attended <strong>Performance and Scale Group Meetup (2026Q4)</strong> at the <strong>Red Hat facility in Bengaluru</strong>."
+      ]
     };
   </script>
 
-  <!-- Early theme check: Light Mode is default -->
+  <!-- Light Mode default -->
   <script>
     try {
       if (localStorage.getItem("pka-portfolio-theme") === "dark") {
@@ -143,7 +103,6 @@
     } catch (e) {}
   </script>
 
-  <!-- Typography: Inter + JetBrains Mono (with system fallbacks in style.css) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -161,9 +120,8 @@
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
         <a href="#profile" class="nav-link active">Profile</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#backend" class="nav-link">Backend</a>
-        <a href="#skills" class="nav-link">Skills &amp; Milestones</a>
+        <a href="#documentation" class="nav-link">Makers Lab Docs</a>
+        <a href="#skills" class="nav-link">Skills</a>
       </nav>
 
       <div class="header-actions">
@@ -198,17 +156,15 @@
 
     <nav id="mobileNavMenu" class="mobile-nav" aria-label="Mobile Navigation">
       <a href="#profile">Profile</a>
-      <a href="#projects">Projects</a>
-      <a href="#backend">Backend</a>
-      <a href="#skills">Skills &amp; Milestones</a>
+      <a href="#documentation">Makers Lab Docs</a>
+      <a href="#skills">Skills</a>
     </nav>
   </header>
 
   <main class="container">
 
     <!-- =================================================================
-         SECTION 1 — FIRST SCREEN / HERO (#profile) — TYPOGRAPHY ONLY
-         (Strictly no profile photo, avatar, or monogram circle)
+         SECTION 1 — PROFILE (#profile) — TYPOGRAPHY ONLY
          ================================================================= -->
     <section id="profile" class="hero-section">
       <div class="hero-content">
@@ -217,10 +173,9 @@
         <p class="hero-location">Alliance University · Bengaluru, India</p>
 
         <p class="hero-bio">
-          Engineering student combining quantum coursework, sensor-based embedded prototyping, and scalable Python REST APIs. Focused on building practical hardware-software systems with clean engineering discipline.
+          Engineering student combining quantum coursework, embedded hardware prototyping, and Python engineering. Dedicated space for organizing and presenting Makers Lab assignment documentation and technical skills.
         </p>
 
-        <!-- Direct Clickable LinkedIn & GitHub Logos (>= 44x44px tap targets) + Quick Utilities -->
         <div class="hero-actions-row">
           <a
             data-bind-linkedin
@@ -248,75 +203,145 @@
             </svg>
           </a>
 
-          <a
-            data-bind-resume
-            href="./documents/Resume_Poojashree_KA.pdf"
-            download="Resume_Poojashree_KA.pdf"
-            class="btn-secondary">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            <span>Resume PDF</span>
+          <a href="#documentation" class="btn-primary">
+            <span>View Makers Lab Docs</span>
+          </a>
+
+          <a id="heroUploadBtn" href="#documentation" class="btn-secondary">
+            <span>+ Upload Assignment</span>
           </a>
 
           <button id="copyEmailBtn" type="button" class="btn-secondary">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-            </svg>
             <span>Copy Email</span>
           </button>
         </div>
-
-        <a href="#projects" class="explore-link">Explore Projects ↓</a>
       </div>
     </section>
 
     <!-- =================================================================
-         SECTION 2 — HARDWARE, SENSORS & MICROPROJECTS (#projects)
+         SECTION 2 — MAKERS LAB ASSIGNMENTS & DOCUMENTATION
+         (Upload, Preview in-browser & Download for Instructor Review)
          ================================================================= -->
-    <section id="projects" class="page-section">
-      <div class="section-header">
-        <p class="section-eyebrow">01 / Hardware &amp; Microprojects</p>
-        <h2 class="section-title">Hardware, Sensors &amp; Microprojects</h2>
-        <p class="section-subtitle">
-          Analog sensor conditioning, microcontroller interfacing, and human-centered embedded prototypes. Click any card to inspect.
-        </p>
+    <section id="documentation" class="page-section">
+      <div class="section-header-row">
+        <div>
+          <p class="section-eyebrow">01 / Makers Lab Assignments</p>
+          <h2 class="section-title">Documentation &amp; Lab Submissions</h2>
+          <p class="section-subtitle">
+            Upload Makers Lab reports, circuit diagrams, observation sheets, or code files and preview them cleanly for instructor evaluation.
+          </p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button id="instructorModeBtn" type="button" class="filter-pill" title="Hide upload and delete controls when presenting to your instructor">
+            Instructor View
+          </button>
+          <button id="toggleUploadBtn" type="button" class="btn-primary btn-sm">
+            + Upload Documentation
+          </button>
+        </div>
       </div>
 
-      <div id="hardwareProjectsGrid" class="bento-grid"></div>
+      <!-- Collapsible Upload Panel -->
+      <div id="uploadPanel" class="card upload-panel hidden">
+        <div class="upload-panel-header">
+          <h3 class="upload-panel-title">Upload Makers Lab Assignment</h3>
+          <span class="badge badge-accent">Saved in Browser (IndexedDB)</span>
+        </div>
+
+        <form id="uploadDocForm">
+          <div id="uploadDropzone" class="dropzone">
+            <input
+              type="file"
+              id="uploadFileInput"
+              class="hidden"
+              accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.py,.ino,.c,.cpp,.doc,.docx" />
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);margin:0 auto" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <p class="dropzone-title">Click to choose a file or drag and drop here</p>
+            <p class="dropzone-sub">Supports PDF reports, PNG/JPG circuit photos, TXT/MD/PY/INO code &amp; DOCX</p>
+            <div id="selectedFileInfo"></div>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="uploadTitle">Assignment Title *</label>
+              <input id="uploadTitle" type="text" required placeholder="e.g. Lab 01 — Photodiode Light Switch" class="field-input" />
+            </div>
+            <div>
+              <label class="field-label" for="uploadLabNo">Lab / Week No.</label>
+              <input id="uploadLabNo" type="text" placeholder="e.g. Lab 01 / Week 2" class="field-input" />
+            </div>
+            <div>
+              <label class="field-label" for="uploadCategory">Category</label>
+              <select id="uploadCategory" class="field-input">
+                <option value="Lab Reports">Lab Reports</option>
+                <option value="Circuit Diagrams">Circuit Diagrams</option>
+                <option value="Observation Sheets">Observation Sheets</option>
+                <option value="Code & Notes">Code &amp; Notes</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="uploadNotes">Summary / Observations for Instructor</label>
+            <textarea id="uploadNotes" rows="2" placeholder="Briefly describe components used, circuit behavior, or test results..." class="field-input"></textarea>
+          </div>
+
+          <div class="upload-footer-row">
+            <p class="helper-note">
+              Uploaded files stay saved in your browser for live demos. To publish a PDF permanently on GitHub Pages for anyone to view, put the PDF in <code>documents/</code> and add it to <code>PROFILE_CONFIG.staticDocuments</code> in <code>index.html</code>.
+            </p>
+            <button type="submit" class="btn-primary btn-sm">Save Documentation</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="docs-toolbar">
+        <div class="filter-pills" role="tablist" aria-label="Filter Makers Lab documents">
+          <button type="button" class="filter-pill active" data-category="All">All</button>
+          <button type="button" class="filter-pill" data-category="Lab Reports">Lab Reports</button>
+          <button type="button" class="filter-pill" data-category="Circuit Diagrams">Circuit Diagrams</button>
+          <button type="button" class="filter-pill" data-category="Observation Sheets">Observation Sheets</button>
+          <button type="button" class="filter-pill" data-category="Code & Notes">Code &amp; Notes</button>
+        </div>
+
+        <div class="toolbar-right">
+          <input id="docsSearchInput" type="search" placeholder="Search assignments..." class="search-input" aria-label="Search Makers Lab documentation" />
+          <span id="docsCountLabel" class="badge">1 document</span>
+        </div>
+      </div>
+
+      <!-- Documentation Cards Grid -->
+      <div id="docsGrid" class="docs-grid"></div>
+
+      <div id="docsEmptyState" class="empty-state hidden">
+        <p style="font-weight:600;margin:0 0 4px">No assignments match this filter</p>
+        <p style="font-size:0.85rem;margin:0">Click "+ Upload Documentation" above to add a Makers Lab report, circuit image, or note.</p>
+      </div>
     </section>
 
     <!-- =================================================================
-         SECTION 3 — BACKEND & SOFTWARE PROJECTS (#backend)
-         ================================================================= -->
-    <section id="backend" class="page-section">
-      <div class="section-header">
-        <p class="section-eyebrow">02 / Backend &amp; Software</p>
-        <h2 class="section-title">Backend &amp; Software Projects</h2>
-        <p class="section-subtitle">
-          Modular REST API architecture, automated verification suites, and open-source engineering workflows.
-        </p>
-      </div>
-
-      <div id="backendProjectsList" class="split-stack"></div>
-    </section>
-
-    <!-- =================================================================
-         SECTION 4 — SKILLS, COURSEWORK & MILESTONES (#skills)
+         SECTION 3 — SKILLS (#skills)
          ================================================================= -->
     <section id="skills" class="page-section">
-      <div class="section-header">
-        <p class="section-eyebrow">03 / Foundations &amp; Community</p>
-        <h2 class="section-title">Skills, Coursework &amp; Milestones</h2>
-        <p class="section-subtitle">
-          Tools, quantitative foundations at Alliance University, and developer community events in Bengaluru.
-        </p>
+      <div class="section-header-row">
+        <div>
+          <p class="section-eyebrow">02 / Technical Skills</p>
+          <h2 class="section-title">Skills &amp; Coursework</h2>
+          <p class="section-subtitle">
+            Hardware prototyping, programming languages, and mathematical coursework at Alliance University.
+          </p>
+        </div>
       </div>
 
-      <div id="skillsMilestonesGrid" class="three-col-grid"></div>
+      <div id="skillsGrid" class="skills-grid"></div>
+
+      <div id="milestonesBox" class="card milestones-strip"></div>
     </section>
 
   </main>
@@ -328,7 +353,7 @@
     <div class="container footer-inner">
       <div class="footer-left">
         <span class="footer-name">&copy; 2026 Poojashree K A</span>
-        <span class="footer-sep">|</span>
+        <span>|</span>
         <a data-bind-email-link href="mailto:poojashreeka22@gmail.com" class="footer-email">
           <span data-bind-email-text>poojashreeka22@gmail.com</span>
         </a>
@@ -367,40 +392,30 @@
   </footer>
 
   <!-- =================================================================
-       INTERACTIVE PROJECT DETAIL / LIGHTBOX MODAL
+       IN-PAGE DOCUMENT VIEWER MODAL
        ================================================================= -->
-  <div id="projectModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div>
-          <span id="modalMeta" class="section-eyebrow" style="margin-bottom:4px;display:block">Project</span>
-          <h3 id="modalTitle" class="card-title" style="font-size:1.35rem">Project Title</h3>
+  <div id="docViewerModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+    <div class="modal-viewer">
+      <div class="viewer-header">
+        <div style="min-width:0">
+          <h3 id="viewerTitle" class="viewer-title">Document Preview</h3>
+          <p id="viewerMeta" class="viewer-meta"></p>
         </div>
-        <button id="modalCloseBtn" type="button" class="modal-close-btn" aria-label="Close modal">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+          <a id="viewerOpenTabBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">Open Tab ↗</a>
+          <button id="viewerDownloadBtn" type="button" class="btn-primary btn-sm">Download</button>
+          <button id="viewerCloseBtn" type="button" class="icon-btn" style="width:36px;height:36px" aria-label="Close document viewer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
       </div>
-
-      <div class="media-frame aspect-16-9" style="margin-bottom:16px">
-        <img id="modalImage" src="" alt="Project detail" />
-      </div>
-
-      <p id="modalDesc" class="card-desc"></p>
-      <div id="modalTags" class="tags-row"></div>
-
-      <div style="margin-top:18px;display:flex;justify-content:flex-end">
-        <a id="modalDocLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="display:none">
-          <span>Open Report PDF</span>
-          <span>↗</span>
-        </a>
-      </div>
+      <div id="viewerBody" class="viewer-body"></div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toastAlert" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./js/app.js"></script>

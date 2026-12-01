@@ -1,0 +1,74 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 801 >>
+stream
+BT
+/F2 18 Tf
+50 780 Td
+(Makers Lab Assignment - Sample Documentation) Tj
+ET
+BT
+/F1 10 Tf
+50 758 Td
+(Alliance University | Student: Poojashree K A | B.Tech Quantum Specialization) Tj
+ET
+0.2 w
+0.7 0.7 0.7 RG
+50 745 m 545 745 l S
+0 0 0 RG
+BT
+/F2 12 Tf
+50 720 Td
+(1. OBJECTIVE) Tj
+ET
+BT
+/F1 10 Tf
+50 702 Td
+14 TL
+(Sample Makers Lab documentation template. Upload your real lab reports,) '
+(circuit images, observation notes, or microcontroller code directly on the page.) '
+ET
+BT
+/F2 12 Tf
+50 655 Td
+(2. INSTRUCTOR REVIEW WORKFLOW) Tj
+ET
+BT
+/F1 10 Tf
+50 637 Td
+14 TL
+(- Click Upload Documentation to add PDFs, circuit photos, or code files.) '
+(- Click View Documentation to open full-screen in-browser preview for your instructor.) '
+(- Uploaded files persist locally in your browser via IndexedDB.) '
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1248
+%%EOF
